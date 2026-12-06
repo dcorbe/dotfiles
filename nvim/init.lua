@@ -55,6 +55,9 @@ vim.diagnostic.config({
   severity_sort = true,
 })
 
+-- Make .eml files use the mail filetype
+vim.filetype.add({ extension = { eml = 'mail' } })
+
 -- This comes last
 -- No background fill: inherit the terminal's background (see also
 -- g:dracula_colorterm=0 in plugins/dracula.lua)
