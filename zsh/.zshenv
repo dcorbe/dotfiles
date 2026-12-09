@@ -1,4 +1,4 @@
-. "$HOME/.cargo/env"
+[[ -r $HOME/.cargo/env ]] && . "$HOME/.cargo/env"
 
 # Model caches live on the dank/models ZFS dataset (root disk is small)
 if [[ -d /dank/models ]]; then
