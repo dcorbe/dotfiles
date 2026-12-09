@@ -1,1 +1,6 @@
 **/.claude/settings.local.json
+
+**/.claude/.cc-writes/
+
+# Git worktrees — always project-local, never tracked
+.worktrees/
