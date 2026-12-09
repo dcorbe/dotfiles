@@ -227,14 +227,33 @@ func argtest() {
 # `eval $(op signin)` when the session is dead, installing a fresh token back
 # into the live shell (zsh functions don't fork, so the eval persists). The
 # `op whoami` guard fails without prompting on an expired token, so it detects
-# expiry cleanly. Bounds: 30-min idle is not configurable in standalone mode,
-# and tokens are per-shell -- each new terminal costs one prompt per idle window.
+# expiry cleanly. Bounds: 30-min idle is not configurable in standalone mode.
+# The session is also saved to $XDG_RUNTIME_DIR/op-session, mode 600, so every
+# shell and script shares one sign-in per idle window. That dir is a tmpfs
+# cleared at logout and reboot. ~/.local/bin/mailsync reads the same file.
 op() {
+  local f="$XDG_RUNTIME_DIR/op-session"
+  [[ -r $f ]] && eval "$(<$f)"
   if ! command op whoami >/dev/null 2>&1; then
-    eval "$(command op signin --account my)"
+    local out
+    out="$(command op signin --account my)" || return
+    eval "$out"
+    ( umask 077; print -r -- "$out" > "$f" )
   fi
   command op "$@"
 }
 
 # bun completions
 [ -s "/home/daniel/.bun/_bun" ] && source "/home/daniel/.bun/_bun"
+
+# Minimal "Freehand-style" Claude Code: own short prompt, Bash only, no MCP
+# servers, no user-level plugins/hooks/skills. Works with the subscription login.
+claude-freehand() {
+  command claude \
+    --system-prompt "$(<"$HOME/.config/claude-freehand/prompt.md")" \
+    --tools Bash \
+    --strict-mcp-config \
+    --setting-sources project \
+    --disable-slash-commands \
+    "$@"
+}
