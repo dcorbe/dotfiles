@@ -33,3 +33,7 @@ pypoetry/
 lazy-lock.json
 nvim/pack/
 
+
+# never commit shell history or per-host lla state
+.zsh_history
+lla/jump.json
