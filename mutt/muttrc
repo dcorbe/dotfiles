@@ -40,7 +40,7 @@ bind pager <Left> exit
 bind pager <Right> noop
 macro pager d '<delete-message><exit>'
 
-set nm_default_url = "notmuch:///Users/daniel/.mail"
+set nm_default_url = "notmuch://$HOME/.mail"
 # Disable checking for a mail folder - we're 100% notmuch
 unset folder
 set mbox_type = Maildir
