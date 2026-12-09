@@ -13,9 +13,6 @@ export PATH="$HOME/.dotnet:$PATH"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# Neovim managed by bob goes first, ahead of any Homebrew or distro nvim.
-[[ -d $HOME/.local/share/bob/nvim-bin ]] && export PATH="$HOME/.local/share/bob/nvim-bin:$PATH"
-
 # Path to your Oh My Zsh installation.
 ZSH_TMUX_FIXTERM=false
 export ZSH="$HOME/.config/zsh/.oh-my-zsh"
